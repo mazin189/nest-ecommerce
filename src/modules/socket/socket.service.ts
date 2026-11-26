@@ -26,12 +26,12 @@ export class SocketService {
       }
     });
 
-    this.io.on('connection', (socket) => {
+    this.io.on('connection',async (socket) => {
       const { sub, role } = socket.data.user;
       if (role === Role.ADMIN) {
-        socket.join('admins');
+       await socket.join('admins');
       } else {
-        socket.join(`user_${sub}`);
+        await socket.join(`user_${sub}`);
       }
       console.log('Connected user:', sub, role);
       socket.on('disconnect', () => {

@@ -5,7 +5,6 @@ import {
   IsOptional,
   IsString,
   IsStrongPassword,
-  Matches,
   MinLength,
 } from 'class-validator';
 
