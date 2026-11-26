@@ -1,0 +1,13 @@
+import { NestFactory } from '@nestjs/core';
+import { Logger } from '@nestjs/common';
+import { WorkerModule } from './queues/worker.module';
+
+async function bootstrap() {
+  const app = await NestFactory.createApplicationContext(WorkerModule);
+  app.enableShutdownHooks();
+  Logger.log('Worker started successfully');
+}
+bootstrap().catch((err) => {
+  Logger.error('Error starting worker', err);
+  process.exit(1);
+});
