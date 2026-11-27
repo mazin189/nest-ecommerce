@@ -2,6 +2,8 @@ import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { Worker } from 'bullmq';
 import { OrdersService } from '../modules/orders/orders.service';
 
+
+const redis = new URL(process.env.REDIS_URL!);
 @Injectable()
 export class OrderCancellationWorker implements OnModuleInit, OnModuleDestroy {
 
@@ -16,8 +18,8 @@ export class OrderCancellationWorker implements OnModuleInit, OnModuleDestroy {
       },
       {
         connection: {
-          host: 'localhost',
-          port: 6379,
+          host: redis.hostname,
+          port: Number(redis.port),
         },
       },
     );

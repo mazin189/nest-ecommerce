@@ -8,7 +8,7 @@ import { UsersModule } from './modules/users/users.module';
 import { CategoryModule } from './modules/category/category.module';
 import { ProductsModule } from './modules/products/products.module';
 import { OrdersModule } from './modules/orders/orders.module';
-import { ThrottlerModule } from "@nestjs/throttler"
+import { ThrottlerModule } from '@nestjs/throttler';
 import { PaymentsModule } from './modules/payments/payments.module';
 import { CartsModule } from './modules/carts/carts.module';
 import { CouponModule } from './modules/coupon/coupon.module';
@@ -17,14 +17,17 @@ import { SocketModule } from './modules/socket/socket.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true, envFilePath: '.env' }),
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: process.env.NODE_ENV === 'docker' ? '.env.docker' : '.env',
+    }),
     ThrottlerModule.forRoot({
       throttlers: [
         {
           ttl: 60000,
-          limit: 10
-        }
-      ]
+          limit: 10,
+        },
+      ],
     }),
     PrismaModule,
     AuthModule,
@@ -36,7 +39,7 @@ import { SocketModule } from './modules/socket/socket.module';
     CartsModule,
     CouponModule,
     RedisModule,
-    SocketModule
+    SocketModule,
   ],
   controllers: [AppController],
   providers: [AppService],

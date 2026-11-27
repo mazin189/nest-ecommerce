@@ -9,6 +9,7 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
       url: this.configService.getOrThrow('REDIS_URL'),
     });
   }
+  
 
   async onModuleInit() {
     await this.client.connect();
