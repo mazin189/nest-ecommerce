@@ -3,8 +3,10 @@ import { AppModule } from './app.module';
 import { Logger, ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { SocketService } from './modules/socket/socket.service';
+import { loadSecrets } from './config/load-secrets';
 
 async function bootstrap() {
+  await loadSecrets();
   const app = await NestFactory.create(AppModule);
   app.enableShutdownHooks();
   const socketService = app.get(SocketService);

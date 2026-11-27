@@ -1,4 +1,5 @@
 import { Queue } from "bullmq";
+import 'dotenv/config';
 
 const redis = new URL(process.env.REDIS_URL!)
 
