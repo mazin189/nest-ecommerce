@@ -55,7 +55,7 @@ async function bootstrap() {
       },
       'JWT-refresh',
     )
-    .addServer(`http://localhost:${process.env.PORT}`, 'Development server')
+    .addServer(`/`, 'Current server')
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
