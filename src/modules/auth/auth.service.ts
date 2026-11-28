@@ -74,7 +74,7 @@ export class AuthService {
   private async generateTokens(
     userId: string,
     email: string,
-    role: Role
+    role: Role,
   ): Promise<{ accessToken: string; refreshToken: string }> {
     const payload = { sub: userId, email, role };
     const refreshId = randomBytes(16).toString('hex');
@@ -90,9 +90,14 @@ export class AuthService {
     userId: string,
     refreshToken: string,
   ): Promise<void> {
+    const hashedRefreshToken = await bcrypt.hash(
+      refreshToken,
+      this.SALT_ROUNDS,
+    );
+
     await this.prisma.user.update({
       where: { id: userId },
-      data: { refreshToken },
+      data: { refreshToken: hashedRefreshToken },
     });
   }
 
