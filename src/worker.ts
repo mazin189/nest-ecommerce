@@ -1,10 +1,10 @@
 import { NestFactory } from '@nestjs/core';
 import { Logger } from '@nestjs/common';
-import { WorkerModule } from './queues/worker.module';
 import { loadSecrets } from './config/load-secrets';
 
 async function bootstrap() {
   await loadSecrets()
+  const { WorkerModule } = require('./queues/worker.module');
   const app = await NestFactory.createApplicationContext(WorkerModule);
   app.enableShutdownHooks();
   Logger.log('Worker started successfully');
