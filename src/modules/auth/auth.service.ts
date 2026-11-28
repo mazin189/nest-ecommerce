@@ -71,16 +71,21 @@ export class AuthService {
     }
   }
 
-  private async generateTokens(
-    userId: string,
-    email: string,
-    role: Role,
-  ): Promise<{ accessToken: string; refreshToken: string }> {
+  private async generateTokens(userId: string, email: string, role: Role) {
     const payload = { sub: userId, email, role };
     const refreshId = randomBytes(16).toString('hex');
     const [accessToken, refreshToken] = await Promise.all([
-      this.jwtService.signAsync(payload, { expiresIn: '15m' }),
-      this.jwtService.signAsync({ ...payload, refreshId }, { expiresIn: '7d' }),
+      this.jwtService.signAsync(payload, {
+        secret: this.configService.getOrThrow<string>('JWT_SECRET'),
+        expiresIn: '15m',
+      }),
+      this.jwtService.signAsync(
+        { ...payload, refreshId },
+        {
+          secret: this.configService.getOrThrow<string>('JWT_REFRESH_SECRET'),
+          expiresIn: '7d',
+        },
+      ),
     ]);
 
     return { accessToken, refreshToken };
