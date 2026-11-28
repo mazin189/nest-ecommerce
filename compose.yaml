@@ -12,8 +12,6 @@ services:
     restart: unless-stopped
     ports:
       - '3001:3001'
-    env_file:
-      - .env.docker
     environment:
       NODE_ENV: production
     networks:
@@ -26,8 +24,6 @@ services:
     container_name: nest-ecommerce-worker
     restart: unless-stopped
     command: node dist/src/worker
-    env_file:
-      - .env.docker
     environment:
       NODE_ENV: production
     networks:
