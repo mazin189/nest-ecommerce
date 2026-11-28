@@ -212,7 +212,7 @@ export class OrdersService {
         VALUES
         ${Prisma.join(
           order.orderItems.map(
-            (item) => Prisma.sql`(${item.productId},${item.quantity})`,
+            (item) => Prisma.sql`(${item.productId},${item.quantity}::integer)`,
           ),
         )}
       ) AS v(id,quantity)
@@ -376,7 +376,7 @@ export class OrdersService {
   FROM (
     VALUES
       ${Prisma.join(
-        items.map((item) => Prisma.sql`(${item.productId}, ${item.quantity})`),
+        items.map((item) => Prisma.sql`(${item.productId}, ${item.quantity}::integer)`),
       )}
   ) AS v(id, quantity)
   WHERE p.id = v.id
@@ -432,7 +432,7 @@ export class OrdersService {
     VALUES
       ${Prisma.join(
         order.orderItems.map(
-          (item) => Prisma.sql`(${item.productId}, ${item.quantity})`,
+          (item) => Prisma.sql`(${item.productId}, ${item.quantity}::integer)`,
         ),
       )}
   ) AS v(id, quantity)
