@@ -14,13 +14,6 @@ export class CreatePaymentIntentDTO {
     orderId: string
 
 
-      @ApiProperty({ example: 100 })
-    @IsNotEmpty()
-    @IsNumber()
-    amount: number
-
-
-    
     @IsOptional()
     @IsString()
     currency?: string = "usd"

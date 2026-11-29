@@ -258,10 +258,10 @@ export class OrdersService {
       }
     }
 
-    const total = items.reduce(
-      (sum, item) => sum + item.price * item.quantity,
-      0,
-    );
+    const total = items.reduce((sum, item) => {
+      const product = products.find((p) => p.id === item.productId)!;
+      return sum + Number(product.price) * item.quantity;
+    }, 0);
 
     let discount = 0;
     let couponId: string | undefined;
@@ -356,7 +356,9 @@ export class OrdersService {
             create: items.map((item) => ({
               productId: item.productId,
               quantity: item.quantity,
-              price: item.price,
+              price: Number(
+                products.find((p) => p.id === item.productId)!.price,
+              ),
             })),
           },
         },
@@ -376,7 +378,9 @@ export class OrdersService {
   FROM (
     VALUES
       ${Prisma.join(
-        items.map((item) => Prisma.sql`(${item.productId}, ${item.quantity}::integer)`),
+        items.map(
+          (item) => Prisma.sql`(${item.productId}, ${item.quantity}::integer)`,
+        ),
       )}
   ) AS v(id, quantity)
   WHERE p.id = v.id

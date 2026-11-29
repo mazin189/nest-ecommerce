@@ -21,15 +21,6 @@ class OrderItemDTO {
   @IsNotEmpty()
   @IsNumber()
   quantity: number;
-
-  @ApiProperty({ example: 49.99 })
-  @IsNotEmpty()
-  @IsNumber(
-    { maxDecimalPlaces: 2 },
-    { message: 'Price must be a valid number (e.g., 49.99)' },
-  )
-  @Type(() => Number)
-  price: number;
 }
 
 export class CreateOrderDTO {

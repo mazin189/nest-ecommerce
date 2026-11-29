@@ -50,7 +50,7 @@ export class PaymentsService {
       throw new BadRequestException('Idempotency-Key header is required');
     }
 
-    const { orderId, amount, currency = 'usd' } = createPaymentIntentDTO;
+    const { orderId, currency = 'usd' } = createPaymentIntentDTO;
 
     const paymentByKey = await this.prisma.payment.findUnique({
       where: { IdempotencyKey },
@@ -91,6 +91,8 @@ export class PaymentsService {
     if (existingPayment && existingPayment.status === PaymentStatus.COMPLETED) {
       throw new BadRequestException('payment already completed for this order');
     }
+
+    const amount = order.totalAmount.toNumber();
 
     const paymentIntent = await this.stripe.paymentIntents.create(
       {
